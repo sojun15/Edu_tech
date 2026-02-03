@@ -2,21 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class LearningController extends Controller
 {
     public function StoreTask(Request $request)
     {
         $validation = $request->validate([
-            'application_department' => 'required|string',
-            'supported_task' => 'required|string|min:10'
+            'application_course' => 'required|string',
+            'application_lesson' => 'required|string|min:10'
         ]);
 
-        $data = Department::create([
-            'application_department' => $validation['application_department'],
-            'supported_task' => $validation['supported_task'],
-            'task_status' => 'Panding',
+        $data = Course::create([
+            'application_course' => $validation['application_course'],
+            'application_lesson' => $validation['application_lesson'],
             'user_id' => Auth::user()->user_id,
         ]);
 
@@ -30,24 +31,24 @@ class LearningController extends Controller
 
     public function dashboardPage()
     {
-        $departments = Department::where('user_id',Auth::user()->user_id)->get();
-        return view('dashboard', compact('departments'));
+        $departments = Course::where('user_id',Auth::user()->user_id)->get();
+        return view('dashboard', compact('Course'));
     }
 
     public function dashboardAdmin()
     {
-        $departments = Department::all();
-        return view('dashboard_admin', compact('departments'));
+        $departments = Course::all();
+        return view('dashboard_admin', compact('Course'));
     }
 
     public function updateStatus(Request $request, $id)
     {
         $request->validate([
-            'task_status' => 'required|string',
+            'review_status' => 'required|string',
             'comments'    => 'required|string',
         ]);
 
-        $department = Department::findOrFail($id);
+        $department = Course::findOrFail($id);
         $department->task_status = $request->task_status;
         $department->comments = $request->comments;
         $department->save();

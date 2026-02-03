@@ -18,7 +18,7 @@ Route::middleware('web')->group(function () {
         return view('signup');
     });
 
-    Route::post('/signup', [UserController::class, 'storeData'])->name('signupUser');
+    Route::post('/signup', [UserController::class, 'storeUserData'])->name('signupUser');
 
     Route::get('/dashboard', [LearningController::class, 'dashboardPage'])
         ->middleware('auth')
@@ -28,17 +28,11 @@ Route::middleware('web')->group(function () {
         ->middleware('auth')
         ->name('dashboard_admin');
 
-    Route::put('/department/{id}/update-status', [LearningController::class, 'updateStatus'])
-        ->name('department.updateStatus');
+    Route::put('/course/{id}/update-status', [LearningController::class, 'updateStatus'])
+        ->name('course.updateStatus');
 
-    Route::put('/department/{id}/update-comments', [LearningController::class, 'updateComment'])
-        ->name('department.updateComment');
+    Route::put('/course/{id}/update-comments', [LearningController::class, 'updateComment'])
+        ->name('course.updateComment');
 
     Route::post('/logout', [UserController::class, 'logout'])->name('logout');
-
-    Route::get('/helpdesk_open', function () {
-        return view('helpdesk_form');
-    })->name('helpdesk');
-
-    Route::post('/helpdesk', [LearningController::class, 'StoreTask'])->name('helpdesk_form');
 });

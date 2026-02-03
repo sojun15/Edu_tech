@@ -26,7 +26,7 @@
     <section class="space-y-2">
     <h2 class="my-2">Supported Tasks</h2>
         <ol type="i">
-            @foreach($departments as $department)
+            @foreach($courses as $courses)
                 <li class="border border-white">
                     <strong>Application Department: {{ $department->application_department }}</strong>
                     <p>Request task: {{ $department->supported_task }}</p>

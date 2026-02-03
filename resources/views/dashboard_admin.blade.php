@@ -21,23 +21,23 @@
     <section class="space-y-2">
     <h2 class="my-2">Supported Requests</h2>
         <ol type="i">
-            @foreach($departments as $department)
+            @foreach($courses as $department)
                 <li class="border border-black">
-                    <strong>Application Department: {{ $department->application_department }}</strong>
+                    <strong>Application Department: {{ $course>application_department }}</strong>
                     <p>Request task: {{ $department->supported_task }}</p>
-                    <form action="{{ route('department.updateStatus', $department->application_id) }}" 
+                    <form action="{{ route('course.updateStatus', $course->application_id) }}" 
                     method="POST" class="mt-2">
                     @csrf
                     @method('PUT')
 
                     <select name="task_status" class="border p-1">
-                        <option value="Pending" {{$department->task_status == 'Pedding' ? 'selected' : ''}}>
+                        <option value="Pending" {{$course->task_status == 'Pedding' ? 'selected' : ''}}>
                             Pedding
                         </option>
-                        <option value="In Progress" {{$department->task_status == 'In Progress' ? 'selected' : ''}}>
+                        <option value="In Progress" {{$course->task_status == 'In Progress' ? 'selected' : ''}}>
                             In Progress
                         </option>
-                        <option value="Completed" {{$department->task_status == 'Completed' ? 'selected' : ''}}>
+                        <option value="Completed" {{$course->task_status == 'Completed' ? 'selected' : ''}}>
                             Completed
                         </option>
                     </select>
@@ -47,13 +47,6 @@
                     <button type="submit" class="bg-blue-500 text-white px-3 py-1 ml-2">Update</button>
                 </form>
 
-                {{-- <form action="{{ route('department.updateComment', $department->application_id) }}" 
-                    method="POST" class="mt-2">
-                    @csrf
-                    @method('PUT')
-                    <input type="text" placeholder="Comment" name="comments" id="comment" class="w-full px-4 py-1 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
-                    <button type="submit" class="bg-blue-500 text-white px-3 py-1 ml-2">Update</button>
-                </form> --}}
                 </li>
             @endforeach
         </ol>

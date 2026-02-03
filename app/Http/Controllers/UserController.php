@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    public function storeData(Request $request){
+    public function storeUserData(Request $request){
         $validation = $request -> validate([
             'email' => 'required|email',
             'name' => 'required|string',
@@ -40,7 +40,7 @@ class UserController extends Controller
         'password' => $request->password
     ])) {
         $request->session()->regenerate();
-        if(($request->email == 'admin@gmail.com') || ($request->email == 'agent@gmail.com'))
+        if(($request->email == 'admin@gmail.com') || ($request->email == 'instructor@gmail.com'))
         {
             return redirect()->route('dashboard_admin');
         }
